@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* Jupira Echo Design System - Dark Tech Aesthetic */
+
+@layer base {
+  :root {
+    --background: 220 50% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 45% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 45% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 193 100% 43%;
+    --primary-foreground: 220 50% 7%;
+
+    --secondary: 220 40% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 30% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 193 100% 43%;
+    --accent-foreground: 220 50% 7%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 193 100% 43%;
+
+    --radius: 0.75rem;
+
+    /* Custom Jupira Echo tokens */
+    --glow-primary: 193 100% 43%;
+    --glow-secondary: 210 100% 50%;
+    --gradient-start: 193 100% 43%;
+    --gradient-end: 210 100% 60%;
+    --surface-elevated: 220 42% 12%;
+    --surface-hover: 220 38% 16%;
+
+    --sidebar-background: 220 50% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 193 100% 43%;
+    --sidebar-primary-foreground: 220 50% 7%;
+    --sidebar-accent: 220 40% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 193 100% 43%;
+  }
+
+  .dark {
+    --background: 220 50% 7%;
+    --foreground: 210 40% 98%;
+    --card: 220 45% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 220 45% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 193 100% 43%;
+    --primary-foreground: 220 50% 7%;
+    --secondary: 220 40% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 30% 18%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 193 100% 43%;
+    --accent-foreground: 220 50% 7%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 193 100% 43%;
+    --sidebar-background: 220 50% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 193 100% 43%;
+    --sidebar-primary-foreground: 220 50% 7%;
+    --sidebar-accent: 220 40% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 220 30% 20%;
+    --sidebar-ring: 193 100% 43%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-[hsl(var(--gradient-end))];
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 40px -10px hsl(var(--glow-primary) / 0.5);
+  }
+
+  .glow-border {
+    box-shadow: 0 0 0 1px hsl(var(--primary) / 0.3), 0 0 30px -5px hsl(var(--glow-primary) / 0.3);
+  }
+
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.6s ease-out forwards;
+  }
+
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
